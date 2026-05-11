@@ -1,0 +1,20 @@
+[data-theme="dark"] {
+    --bg-primary: #1e1e2e;
+    --bg-secondary: #2d2d3f;
+    --text-primary: #ffffff;
+    --text-secondary: #b0b0b0;
+    --border-color: #3d3d5c;
+}
+
+[data-theme="dark"] .header {
+    background: linear-gradient(135deg, #1a472a, #4a3800);
+}
+
+[data-theme="dark"] .menu-button {
+    opacity: 0.9;
+}
+
+[data-theme="dark"] .modal-content {
+    background: #2d2d3f;
+    color: white;
+}

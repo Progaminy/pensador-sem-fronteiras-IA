@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 Pensador Sem Fronteira IA</title>
+    <link rel="stylesheet" href="css/light-theme.css" id="theme-style">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        /* Animação de digitação */
+        .typing-animation {
+            display: flex;
+            gap: 4px;
+            padding: 8px;
+        }
+
+        .typing-animation span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #999;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-animation span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-animation span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+                opacity: 0.4;
+            }
+
+            30% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+        }
+
+        /* Timestamp das mensagens */
+        .message-time {
+            font-size: 0.7rem;
+            color: #999;
+            margin-top: 4px;
+            padding: 0 4px;
+
+        }
+
+        /* ===== MODAIS ===== */
+        .login-modal {
+            text-align: center;
+        }
+
+        .login-header {
+            margin-bottom: 25px;
+        }
+
+        .login-header h2 {
+            color: var(--green);
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: var(--text-secondary);
+        }
+
+        .login-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-login {
+            flex: 1;
+            padding: 12px;
+            background: var(--gradient-green);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .btn-register {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Modal de Manutenção */
+        .maintenance-modal .modal-content {
+            text-align: center;
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 3px solid #f39c12;
+        }
+
+        .maintenance-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .maintenance-modal h2 {
+            color: #e74c3c;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .maintenance-modal p {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .maintenance-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-fallback-mode {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(135deg, #f39c12, #e74c3c);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Modal Restrito */
+        .restricted-icon {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        #fallbackRestrictedModal h2 {
+            color: #e74c3c;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        #fallbackRestrictedModal p {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .btn-close-modal {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Lista de Conversas */
+        .conversation-list {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .conv-item {
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+            transition: all 0.3s;
+        }
+
+        .conv-item:hover {
+            background: var(--bg-hover);
+        }
+
+        .conv-item.active {
+            background: #e8f5e9;
+            border-left: 3px solid var(--green);
+        }
+
+        .conv-info {
+            flex: 1;
+        }
+
+        .conv-title {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .conv-date {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        .conv-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .conv-btn {
+            padding: 4px 8px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            background: transparent;
+        }
+
+        .conv-btn:hover {
+            background: var(--bg-hover);
+        }
+
+        /* ===== NOVO CHAT BUTTON ===== */
+        .new-chat-section {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .new-chat-btn {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--green);
+            border-radius: 10px;
+            background: var(--bg-primary);
+            color: var(--green);
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .new-chat-btn:hover {
+            background: var(--green);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+        }
+
+        /* ===== MODAL RESTRITO ===== */
+        .restricted-modal {
+            text-align: center;
+            border: 3px solid #e74c3c;
+        }
+
+        .restricted-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .restricted-modal h2 {
+            color: #e74c3c;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .restricted-message {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .restricted-highlight {
+            color: #f39c12;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+            text-shadow: 0 0 10px rgba(243, 156, 18, 0.3);
+        }
+
+        .restricted-details {
+            background: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .restricted-details p {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-close-restricted {
+            width: 100%;
+            padding: 12px;
+            background: var(--gradient-green);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* ===== LOGIN - CAMPO CRIADOR ===== */
+        .creator-field {
+            border-left: 3px solid #f39c12;
+            padding-left: 10px;
+        }
+
+        .creator-field small {
+            color: #f39c12;
+            font-size: 0.75rem;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .login-info {
+            margin-top: 15px;
+            padding: 10px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+        }
+
+        .login-info p {
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+            color: var(--text-secondary);
+        }
+
+        /* Esconder menu de conhecimento por padrão */
+        .knowledge-menu {
+            display: none;
+        }
+
+        /* Quando autenticado como criador no modo fallback */
+        .knowledge-menu.visible {
+            display: block;
+        }
+
+        /* ===== MODAL DE LOGIN/CADASTRO ===== */
+        .login-modal {
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .login-header {
+            margin-bottom: 20px;
+        }
+
+        .login-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .login-header h2 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .login-header p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Abas */
+        .login-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: var(--bg-secondary);
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: transparent;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: var(--green);
+            color: white;
+            box-shadow: 0 2px 10px rgba(46, 204, 113, 0.3);
+        }
+
+        /* Campos */
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.1);
+        }
+
+        .input-group small {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .creator-field {
+            border-left: 3px solid #f39c12;
+            padding-left: 12px;
+            background: rgba(243, 156, 18, 0.05);
+            border-radius: 0 10px 10px 0;
+        }
+
+        .creator-field small {
+            color: #f39c12;
+        }
+
+        /* Botões */
+        .login-actions {
+            margin-top: 20px;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        .login-info {
+            margin-top: 15px;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+        }
+
+        .login-info p {
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+            color: var(--text-secondary);
+        }
+
+        /* Link trocar */
+        .switch-text {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .switch-text a {
+            color: var(--green);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .switch-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== BOTÕES DE TÓPICO NO CHAT ===== */
+        .topic-option-btn {
+            padding: 12px 20px;
+            border: 2px solid var(--green);
+            border-radius: 25px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .topic-option-btn:hover {
+            background: var(--green) !important;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+        }
+
+        /* Container das opções */
+        .topic-options-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        /* Estilo para mensagens de código no chat */
+        .message.assistant .code-block {
+            margin: 10px 0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .message.assistant .code-header {
+            padding: 10px 16px;
+            background: #2d2d2d;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .message.assistant .code-body {
+            padding: 16px;
+            background: #1e1e1e;
+            overflow-x: auto;
+        }
+
+        .message.assistant .code-body pre {
+            margin: 0;
+        }
+
+        .message.assistant .code-body code {
+            color: #d4d4d4;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- SIDEBAR ESQUERDA -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="profile-section" id="profileTrigger">
+                    <div class="profile-avatar" id="profileAvatar">🧠</div>
+                    <input type="file" id="imageUpload" accept="image/*" hidden>
+                </div>
+                <div class="brand">
+                    <h2>Pensador Sem Fronteira</h2>
+                    <span class="version">v1.0 IA</span>
+                </div>
+            </div>
+
+            <!-- Seletor de Modo -->
+            <div class="mode-selector">
+                <h3>🎯 Modo de Operação</h3>
+                <div class="mode-buttons">
+                    <button class="mode-option active" data-mode="normal">
+                        <span class="mode-icon">🤖</span>
+                        <div class="mode-info">
+                            <strong>Normal</strong>
+                            <small>Gemini API</small>
+                        </div>
+                        <span class="mode-status online"></span>
+                    </button>
+                    <button class="mode-option" data-mode="fallback">
+                        <span class="mode-icon">🧠</span>
+                        <div class="mode-info">
+                            <strong>Fallback</strong>
+                            <small>Offline</small>
+                        </div>
+                        <span class="mode-status offline"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tema -->
+            <div class="theme-section">
+                <h3>🎨 Aparência</h3>
+                <button class="theme-toggle-btn" id="themeToggleBtn">
+                    <span class="toggle-icon">🌓</span>
+                    <span class="toggle-text">Alternar Tema</span>
+                </button>
+            </div>
+
+            <!-- Na sidebar, antes do menu de conhecimento -->
+            <div class="new-chat-section">
+                <button class="new-chat-btn" id="newChatBtn">
+                    <span>💬</span> Novo Chat
+                </button>
+            </div>
+
+            <!-- Menu de Conhecimento -->
+            <nav class="knowledge-menu">
+                <h3>📚 Biblioteca</h3>
+                <div class="nav-buttons">
+                    <button class="nav-item html-nav" data-topic="html">
+                        <span>🔧</span> HTML
+                    </button>
+                    <button class="nav-item css-nav" data-topic="css">
+                        <span>📚</span> CSS
+                    </button>
+                    <button class="nav-item js-nav" data-topic="javascript">
+                        <span>🤔</span> JavaScript
+                    </button>
+                    <button class="nav-item outros-nav" data-topic="outros">
+                        <span>💬</span> Outros
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Configurações -->
+            <div class="settings-section">
+                <h3>⚙️ Configurações</h3>
+                <div class="setting-item">
+                    <label>Personalidade</label>
+                    <select id="personality">
+                        <option value="padrao">🧑‍🏫 Professor</option>
+                        <option value="tecnico">🔧 Técnico</option>
+                        <option value="amigavel">😊 Amigável</option>
+                        <option value="programador">💻 Programador</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>Respostas</label>
+                    <select id="responseLength">
+                        <option value="curta">📝 Curtas</option>
+                        <option value="media" selected>📄 Médias</option>
+                        <option value="longa">📚 Detalhadas</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>Do zero ao Infinito</p>
+            </div>
+        </aside>
+
+        <!-- CHAT PRINCIPAL -->
+        <main class="chat-main">
+            <!-- Header do Chat -->
+            <header class="chat-header">
+                <div class="chat-status">
+                    <span class="status-dot active"></span>
+                    <span id="chatStatusText">Pensador IA Online</span>
+                </div>
+                <div class="chat-actions">
+                    <button class="action-icon" title="Limpar chat" id="clearChat">🗑️</button>
+                    <button class="action-icon" title="Exportar" id="exportChat">📥</button>
+                </div>
+            </header>
+
+            <!-- Área de Mensagens -->
+            <div class="messages-container" id="messagesContainer">
+                <!-- Mensagem de Boas-vindas -->
+                <div class="welcome-message">
+                    <div class="welcome-icon">🧠</div>
+                    <h2>Pensador Sem Fronteira</h2>
+                    <p>Do zero ao Infinito: vamos aprender sobre:</p>
+                    <div class="quick-actions">
+                        <button class="quick-btn" data-quick="html">🔧 HTML</button>
+                        <button class="quick-btn" data-quick="css">📚 CSS</button>
+                        <button class="quick-btn" data-quick="js">🤔 JavaScript</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-menu de Tópicos (oculto inicialmente) -->
+            <div class="submenu-overlay" id="submenuOverlay" style="display: none;">
+                <div class="submenu-container">
+                    <button class="submenu-back" id="submenuBack">⬅️ Voltar</button>
+                    <h3 id="submenuTitle"></h3>
+                    <div class="submenu-grid" id="submenuGrid"></div>
+                </div>
+            </div>
+
+            <!-- Visualizador de Conteúdo -->
+            <div class="content-overlay" id="contentOverlay" style="display: none;">
+                <div class="content-container">
+                    <div class="content-header">
+                        <button class="content-back" id="contentBack">⬅️</button>
+                        <h3 id="contentTitle"></h3>
+                    </div>
+                    <div class="content-body" id="contentBody"></div>
+                </div>
+            </div>
+
+            <!-- Área de Input -->
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea id="userInput" placeholder="Digite sua pergunta ou escolha um tópico..."
+                        rows="1"></textarea>
+                    <button class="send-button" id="sendBtn">
+                        <span>🚀</span>
+                    </button>
+                </div>
+                <div class="input-footer">
+                    <span class="input-hint">Pressione Enter para enviar • Shift+Enter para nova linha</span>
+                    <span class="char-count" id="charCount">0/500</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Autenticação Fallback -->
+    <div class="modal" id="fallbackAuthModal" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close"
+                onclick="document.getElementById('fallbackAuthModal').style.display='none'">✕</button>
+            <div class="restricted-icon">🔐</div>
+            <h2>Autenticação Fallback</h2>
+            <p>Este modo é restrito ao <strong>Criador do Pensador Sem Fronteira</strong></p>
+            <div class="input-group">
+                <label>👤 Nome do Criador</label>
+                <input type="text" id="fallbackUsername" placeholder="Seu nome de criador">
+            </div>
+            <div class="input-group">
+                <label>🔑 Código Secreto</label>
+                <input type="password" id="fallbackCode" placeholder="Código de acesso">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="fallbackAuthCancel">Cancelar</button>
+                <button class="btn-confirm" id="fallbackAuthSubmit">Acessar 🧠</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Campo Restrito -->
+    <div class="modal" id="fallbackRestrictedModal" style="display: none;">
+        <div class="modal-content restricted-modal">
+            <button class="modal-close"
+                onclick="document.getElementById('fallbackRestrictedModal').style.display='none'">✕</button>
+            <div class="restricted-icon">🚫</div>
+            <h2>🚫 Acesso Restrito</h2>
+            <p class="restricted-message">Este campo é restrito ao</p>
+            <p class="restricted-highlight">Pensador Sem Fronteira</p>
+            <p class="restricted-message">O meu Criador</p>
+            <div class="restricted-details">
+                <p>👑 Apenas o criador do sistema tem acesso ao modo Fallback e suas bibliotecas.</p>
+                <p>✨ Você pode usar o <strong>Modo Normal</strong> livremente!</p>
+            </div>
+            <button class="btn-close-restricted"
+                onclick="document.getElementById('fallbackRestrictedModal').style.display='none'">
+                👍 Entendi
+            </button>
+        </div>
+    </div>
+
+
+    <!-- Modal de Login/Registro -->
+    <!-- Modal de Login -->
+    <!-- Modal de Login/Cadastro -->
+    <div class="modal" id="loginModal" style="display: flex;">
+        <div class="modal-content login-modal">
+            <button class="modal-close" onclick="document.getElementById('loginModal').style.display='none'">✕</button>
+
+            <!-- Cabeçalho -->
+            <div class="login-header">
+                <div class="login-icon">🧠</div>
+                <h2>Pensador Sem Fronteira</h2>
+                <p id="loginSubtitle">Faça login para continuar</p>
+            </div>
+
+            <!-- Abas Login/Cadastro -->
+            <div class="login-tabs">
+                <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">🔑 Login</button>
+                <button class="tab-btn" id="tabCadastro" onclick="switchTab('cadastro')">✨ Cadastro</button>
+            </div>
+
+            <!-- Formulário -->
+            <form id="loginForm" onsubmit="return false;">
+                <!-- Campos comuns -->
+                <div class="input-group">
+                    <label>📧 Email ou 📱 Telefone</label>
+                    <input type="text" id="loginEmail" placeholder="exemplo@email.com ou +258 841234567" required>
+                </div>
+
+                <div class="input-group">
+                    <label>🔒 Senha</label>
+                    <input type="password" id="loginPassword" placeholder="Mínimo 6 caracteres" required minlength="6">
+                </div>
+
+                <!-- Campo de confirmação de senha (só no cadastro) -->
+                <div class="input-group" id="confirmPasswordGroup" style="display:none;">
+                    <label>🔒 Confirmar Senha</label>
+                    <input type="password" id="confirmPassword" placeholder="Repita a senha">
+                </div>
+
+                <!-- Campo nome (só no cadastro) -->
+                <div class="input-group" id="nameGroup" style="display:none;">
+                    <label>👤 Nome</label>
+                    <input type="text" id="userName" placeholder="Seu nome">
+                </div>
+
+                <!-- Código do Criador -->
+                <div class="input-group creator-field">
+                    <label>👑 Código do Pensador (opcional)</label>
+                    <input type="password" id="creatorCode" placeholder="Código secreto para acesso total">
+                    <small>🔐 Use PENSADOR2024 para ser o Criador</small>
+                </div>
+
+                <!-- Botões de ação -->
+                <div class="login-actions" id="loginActions">
+                    <button type="submit" class="btn-login" id="btnLogin" onclick="handleLogin()">
+                        🔑 Entrar
+                    </button>
+                </div>
+
+                <div class="login-actions" id="cadastroActions" style="display:none;">
+                    <button type="submit" class="btn-register" id="btnCadastro" onclick="handleRegister()">
+                        ✨ Criar Conta
+                    </button>
+                </div>
+
+                <!-- Informações -->
+                <div class="login-info">
+                    <p>✅ <strong>Usuário:</strong> Modo Normal</p>
+                    <p>👑 <strong>Pensador (código):</strong> Todos os modos</p>
+                </div>
+            </form>
+
+            <!-- Link para trocar entre login/cadastro -->
+            <div class="switch-text" id="switchToRegister">
+                Não tem conta? <a href="#" onclick="switchTab('cadastro')">Cadastre-se aqui</a>
+            </div>
+            <div class="switch-text" id="switchToLogin" style="display:none;">
+                Já tem conta? <a href="#" onclick="switchTab('login')">Faça login aqui</a>
+            </div>
+        </div>
+    </div>
+    <!-- Modal de Manutenção -->
+    <div class="modal maintenance-modal" id="maintenanceModal" style="display: none;">
+        <div class="modal-content">
+            <div class="maintenance-icon">🔧</div>
+            <h2>Pensador Sem Fronteira em Manutenção</h2>
+            <p>O modo Normal (Gemini API) está temporariamente indisponível.</p>
+            <p>Por favor, utilize o <strong>Modo Fallback</strong> para continuar aprendendo!</p>
+            <div class="maintenance-actions">
+                <button class="btn-fallback-mode"
+                    onclick="document.getElementById('maintenanceModal').style.display='none'; document.querySelector('[data-mode=fallback]').click();">
+                    🧠 Usar Modo Fallback
+                </button>
+                <button class="btn-close-modal"
+                    onclick="document.getElementById('maintenanceModal').style.display='none'">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Fallback Restrito -->
+    <div class="modal" id="fallbackRestrictedModal" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close"
+                onclick="document.getElementById('fallbackRestrictedModal').style.display='none'">✕</button>
+            <div class="restricted-icon">🔐</div>
+            <h2>Este campo é restrito ao Pensador Sem Fronteira</h2>
+            <p>Apenas o meu criador tem acesso a esta área.</p>
+            <p>Faça login com as credenciais corretas para acessar o modo Fallback.</p>
+            <button class="btn-close-modal"
+                onclick="document.getElementById('fallbackRestrictedModal').style.display='none'">
+                Entendi
+            </button>
+        </div>
+    </div>
+
+    <script src="js/knowledge.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+
+</html>

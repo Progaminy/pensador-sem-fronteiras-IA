@@ -1,0 +1,15 @@
+# Chaves API e dados sensíveis
+.env
+
+# Node modules
+node_modules/
+
+# Ficheiros de teste
+teste-openrouter*.js
+
+# Logs
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

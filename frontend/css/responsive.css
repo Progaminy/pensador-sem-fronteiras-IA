@@ -1,0 +1,42 @@
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+
+    .title {
+        font-size: 1.8em;
+    }
+
+    .button-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        padding: 10px;
+    }
+
+    .menu-button {
+        padding: 20px 15px;
+        font-size: 1em;
+    }
+
+    .sub-button {
+        width: 100%;
+    }
+
+    .header {
+        padding: 20px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .button-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .title {
+        font-size: 1.5em;
+    }
+
+    .code-actions {
+        flex-direction: column;
+    }
+}
